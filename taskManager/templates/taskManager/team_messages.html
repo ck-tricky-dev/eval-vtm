@@ -1,0 +1,41 @@
+{% extends "taskManager/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Team Messages — {{ project.title }}</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5>Send Message</h5>
+            <form method="post" action="{% url 'taskManager:message_send' project.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <input type="text" name="subject" class="form-control" placeholder="Subject">
+                </div>
+                <div class="mb-3">
+                    <textarea name="body" class="form-control" rows="3" placeholder="Message body"></textarea>
+                </div>
+                <div class="mb-3">
+                    <input type="file" name="attachment" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <h4>Messages</h4>
+    {% for msg in messages %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <h6 class="card-title">{{ msg.subject }}</h6>
+            <p class="card-text">{{ msg.body }}</p>
+            <small class="text-muted">From {{ msg.sender.username }} — {{ msg.created_at }}</small>
+            {% if msg.attachment %}
+            <br><a href="{% url 'taskManager:message_attachment' project.id msg.id %}">Download attachment</a>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No messages yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

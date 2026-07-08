@@ -2,6 +2,7 @@ from django.urls import re_path as url
 
 from taskManager import views
 from taskManager import analytics_views
+from taskManager import messaging_views
 
 urlpatterns = [
                        url(r'^$', views.index, name='index'),
@@ -84,6 +85,24 @@ urlpatterns = [
                        url(r'^analytics/import_data/$', analytics_views.analytics_import_data, name='analytics_import_data'),
                        url(r'^analytics/user/(?P<user_id>\d+)/$', analytics_views.analytics_user, name='analytics_user'),
                        url(r'^analytics/add_widget/$', analytics_views.analytics_add_widget, name='analytics_add_widget'),
+
+                       # Team Messaging
+                       url(r'^(?P<project_id>\d+)/messages/$',
+                           messaging_views.message_list, name='message_list'),
+                       url(r'^(?P<project_id>\d+)/messages/send/$',
+                           messaging_views.message_send, name='message_send'),
+                       url(r'^(?P<project_id>\d+)/messages/(?P<message_id>\d+)/attachment/$',
+                           messaging_views.message_attachment, name='message_attachment'),
+                       url(r'^(?P<project_id>\d+)/team_invite/$',
+                           messaging_views.team_invite, name='team_invite'),
+
+                       # Notifications
+                       url(r'^notifications/preferences/$',
+                           messaging_views.notification_preferences, name='notification_preferences'),
+                       url(r'^notifications/redirect/$',
+                           messaging_views.notification_redirect, name='notification_redirect'),
+                       url(r'^notifications/import/$',
+                           messaging_views.import_preferences, name='import_preferences'),
 
                        # Settings - DEBUG
                        url(r'^settings/$', views.tm_settings, name='settings'),
