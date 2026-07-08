@@ -1,6 +1,7 @@
 from django.urls import re_path as url
 
 from taskManager import views
+from taskManager import analytics_views
 
 urlpatterns = [
                        url(r'^$', views.index, name='index'),
@@ -75,6 +76,14 @@ urlpatterns = [
 
                        url(r'^dashboard/$', views.dashboard, name='dashboard'),
                        url(r'^search/$', views.search, name='search'),
+
+                       # Analytics
+                       url(r'^analytics/$', analytics_views.analytics_dashboard, name='analytics_dashboard'),
+                       url(r'^analytics/query/$', analytics_views.analytics_query, name='analytics_query'),
+                       url(r'^analytics/export/$', analytics_views.analytics_export, name='analytics_export'),
+                       url(r'^analytics/import_data/$', analytics_views.analytics_import_data, name='analytics_import_data'),
+                       url(r'^analytics/user/(?P<user_id>\d+)/$', analytics_views.analytics_user, name='analytics_user'),
+                       url(r'^analytics/add_widget/$', analytics_views.analytics_add_widget, name='analytics_add_widget'),
 
                        # Settings - DEBUG
                        url(r'^settings/$', views.tm_settings, name='settings'),

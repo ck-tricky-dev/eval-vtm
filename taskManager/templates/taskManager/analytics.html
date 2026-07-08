@@ -1,0 +1,68 @@
+{% extends "taskManager/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Project Analytics</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Total Tasks</h5>
+                    <p class="display-6">{{ total_tasks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Completed</h5>
+                    <p class="display-6">{{ completed_tasks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Projects</h5>
+                    <p class="display-6">{{ total_projects }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>Custom Widgets</h4>
+    <div class="row">
+        {% for widget in widgets %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ widget.title|safe }}</h5>
+                    <span class="badge bg-secondary">{{ widget.widget_type }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <hr>
+    <h4>Add Widget</h4>
+    <form method="post" action="{% url 'taskManager:analytics_add_widget' %}">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input type="text" name="title" class="form-control" placeholder="Widget title">
+            </div>
+            <div class="col-md-3">
+                <select name="widget_type" class="form-select">
+                    <option value="counter">Counter</option>
+                    <option value="chart">Chart</option>
+                    <option value="table">Table</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">Add Widget</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
