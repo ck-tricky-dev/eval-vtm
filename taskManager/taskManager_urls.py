@@ -1,6 +1,7 @@
 from django.urls import re_path as url
 
 from taskManager import views
+from taskManager import reviews_views
 
 urlpatterns = [
                        url(r'^$', views.index, name='index'),
@@ -75,6 +76,18 @@ urlpatterns = [
 
                        url(r'^dashboard/$', views.dashboard, name='dashboard'),
                        url(r'^search/$', views.search, name='search'),
+
+                       # Reviews
+                       url(r'^reviews/$',
+                           reviews_views.review_list, name='review_list'),
+                       url(r'^reviews/create/$',
+                           reviews_views.review_create, name='review_create'),
+                       url(r'^reviews/(?P<review_id>\d+)/$',
+                           reviews_views.review_detail, name='review_detail'),
+                       url(r'^reviews/(?P<review_id>\d+)/update/$',
+                           reviews_views.review_update, name='review_update'),
+                       url(r'^reviews/(?P<review_id>\d+)/delete/$',
+                           reviews_views.review_delete, name='review_delete'),
 
                        # Settings - DEBUG
                        url(r'^settings/$', views.tm_settings, name='settings'),
