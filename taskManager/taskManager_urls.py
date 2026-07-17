@@ -1,6 +1,7 @@
 from django.urls import re_path as url
 
 from taskManager import views
+from taskManager import quality_views
 
 urlpatterns = [
                        url(r'^$', views.index, name='index'),
@@ -75,6 +76,12 @@ urlpatterns = [
 
                        url(r'^dashboard/$', views.dashboard, name='dashboard'),
                        url(r'^search/$', views.search, name='search'),
+
+                       # Code Quality
+                       url(r'^quality/analyze/$',
+                           quality_views.analyze_snippet, name='analyze_snippet'),
+                       url(r'^quality/languages/$',
+                           quality_views.supported_languages, name='supported_languages'),
 
                        # Settings - DEBUG
                        url(r'^settings/$', views.tm_settings, name='settings'),
